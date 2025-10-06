@@ -6,6 +6,8 @@ import { SiteHeader } from "@/components/site-header";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 
 import data from "./data.json";
+import { SectionToday } from "@/components/section-today";
+import { CardTitle } from "@/components/ui/card";
 
 export function Dashboard() {
   return (
@@ -20,12 +22,14 @@ export function Dashboard() {
         <SiteHeader />
         <div className="flex flex-1 flex-col">
           <div className="@container/main flex flex-1 flex-col gap-2">
-            <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
+            <div className="flex flex-col gap-6 py-6 md:gap-6 md:py-6">
               <SectionCards />
+
+              <SectionToday />
               <div className="px-4 lg:px-6">
                 <ChartAreaInteractive />
               </div>
-              <DataTable data={data} />
+              {/* <DataTable data={data} /> */}
             </div>
           </div>
         </div>
